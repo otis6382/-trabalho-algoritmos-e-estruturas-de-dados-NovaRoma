@@ -4,6 +4,8 @@
  * Implemente aqui as funções da fila usadas em 05_fila.c.
  */
 
+#include <stdio.h>
+
 #define MAX 10
 
 int fila[MAX];
@@ -11,25 +13,44 @@ int inicio = 0;
 int fim = 0;
 
 int estaVazia() {
-    /* TODO: verificar se a fila está vazia */
-    return 0;
+    return inicio == fim;
 }
 
 int estaCheia() {
-    /* TODO: verificar se a fila está cheia */
-    return 0;
+    return fim == MAX;
 }
 
 void enfileirar(int valor) {
-    /* TODO: inserir o valor no fim da fila */
+    if (!estaCheia()) {
+        fila[fim] = valor;
+        fim++;
+    } else {
+        printf("Fila cheia!\n");
+    }
 }
 
 int desenfileirar() {
-    /* TODO: remover e retornar o valor do início */
+    if (!estaVazia()) {
+        int removido = fila[inicio];
+        inicio++;
+
+        if (inicio == fim) {
+            inicio = 0;
+            fim = 0;
+        }
+
+        return removido;
+    }
+
+    printf("Fila vazia!\n");
     return -1;
 }
 
 int verInicio() {
-    /* TODO: retornar o valor do início sem remover */
+    if (!estaVazia()) {
+        return fila[inicio];
+    }
+
+    printf("Fila vazia!\n");
     return -1;
 }

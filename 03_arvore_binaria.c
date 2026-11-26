@@ -27,7 +27,7 @@
 #define TAMANHO 10
 
 int main() {
-    int numeros[TAMANHO] = { 50, 30, 80, 20, 40, 70, 90, 10, 60, 100 };
+    int numeros[TAMANHO] = {50, 30, 80, 20, 40, 70, 90, 10, 60, 100};
     No *raiz = NULL;
 
     for (int i = 0; i < TAMANHO; i++) {

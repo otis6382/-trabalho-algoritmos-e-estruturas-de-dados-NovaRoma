@@ -4,31 +4,47 @@
  * Implemente aqui as funções da pilha usadas em 04_pilha.c.
  */
 
+#include <stdio.h>
+
 #define MAX 10
 
 int pilha[MAX];
 int topo = -1;
 
 int estaVazia() {
-    /* TODO: verificar se a pilha está vazia */
-    return 0;
+    return topo == -1;
 }
 
 int estaCheia() {
-    /* TODO: verificar se a pilha está cheia */
-    return 0;
+    return topo == MAX - 1;
 }
 
 void empilhar(int valor) {
-    /* TODO: inserir o valor no topo da pilha */
+    if (!estaCheia()) {
+        topo++;
+        pilha[topo] = valor;
+    } else {
+        printf("Pilha cheia!\n");
+    }
 }
 
 int desempilhar() {
-    /* TODO: remover e retornar o valor do topo */
+    if (!estaVazia()) {
+        int removido = pilha[topo];
+        topo--;
+
+        return removido;
+    }
+
+    printf("Pilha vazia!\n");
     return -1;
 }
 
 int verTopo() {
-    /* TODO: retornar o valor do topo sem remover */
+    if (!estaVazia()) {
+        return pilha[topo];
+    }
+
+    printf("Pilha vazia!\n");
     return -1;
 }
