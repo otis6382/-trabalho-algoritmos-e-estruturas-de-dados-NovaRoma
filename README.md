@@ -58,4 +58,4 @@ https://github.com/eduardonovaroma/trabalho-estrutura-de-dados-2026.2
 
 ## Autor
 
-Otis — Estudante de Análise e Desenvolvimento de Sistemas.
+Nailto (Otis)
